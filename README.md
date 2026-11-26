@@ -1,6 +1,6 @@
-# PGA Tour 2026: What Do Winners Do Best?
+# PGA Tour 2026: Where Do Winners Gain Their Strokes?
 
-Which parts of their game set the 2026 PGA Tour winners apart: driving distance, fairways in regulation, greens in regulation or putting?
+Which parts of their game set the 2026 PGA Tour winners apart: driving, approach play, short game or putting?
 
 ## Questions
 1. Which skill gives winners the biggest edge over non-winners?
@@ -8,27 +8,40 @@ Which parts of their game set the 2026 PGA Tour winners apart: driving distance,
 3. What are the strongest and weakest skills of each winner?
 
 ## Data
-2026 season player stats from ESPN (top 50 players by earnings). Raw data is in `data/raw/`, cleaned data in `data/processed/`.
+- **Strokes gained** (off the tee, approach, around the green, putting): season averages from the PGA Tour stats pages (pgatour.com), 2026 season. The tables were copied by hand because the site loads them with JavaScript, so they cannot be downloaded automatically.
+- **Winners**: list of 2026 winners (at least one win) from ESPN player stats.
+- The final dataset has **173 players** (32 winners and 141 non-winners), all with at least 35 measured rounds.
+
+Strokes gained measures how many strokes per round a player gains or loses compared with the rest of the field, so all four skills share the same unit and higher is always better.
+
+Raw files are in `data/raw/`, cleaned data in `data/processed/`.
+
+## Project structure
+- `notebooks/01_data_collection.ipynb` and `02_analysis.ipynb`: first version of the project, using ESPN stats for the top 50 players by earnings.
+- `notebooks/03_pgatour_collection.ipynb`: collects and merges the strokes gained data and the winners list.
+- `notebooks/04_analysis.ipynb`: final analysis with the larger sample.
 
 ## Tools
 Python, pandas, seaborn, matplotlib, Jupyter.
 
 ## Key findings
-- Winners stood out most in **greens in regulation** standardized gap of 0.24.
-- **Driving distance** showed the smallest gap, and it was slightly negative: winners did not hit it longer than non-winners.
-- There is **no single recipe**: each winner relied on a different mix of putting, greens, accuracy and distance.
+- Winners gained about **0.56 more strokes per round** than non-winners, summing the four areas.
+- **Approach** is the biggest edge (+0.26 strokes per round), followed by **off the tee** (+0.20). Putting (+0.07) and around the green (+0.03) matter much less.
+- Almost half of the winners' total edge comes from approach play.
+- There is **no single recipe**: Scottie Scheffler is strong across every area, while Brandt Snedeker lost about 0.68 strokes per round off the tee and made it up with his short game and putting.
 
 ## Charts
-![Winners vs non-winners](reports/figures/winners_vs_non_winners.png)
+![Where winners gain their strokes](reports/figures/winners_gap_strokes_gained.png)
 ![Winners profile](reports/figures/winners_profile_heatmap.png)
 
 ## Limitations
-- The dataset covers only the top 50 players by earnings, so every player is elite, even the non-winners. This shrinks the differences between groups.
-- 25 winners vs 25 non-winners is a small sample, so results are trends, not proof.
+- The differences are comparisons of averages between 32 winners and 141 non-winners. No statistical tests were run, so these are trends, not proof.
+- Winning more does not mean one skill causes the wins: players who are good overall tend to be good in several areas and also win more.
 - Stats cover the full season, not the week each player won.
-- ESPN has no strokes gained data, so approach play is represented by greens in regulation.
-- A winner with low earnings could be missing from the top 50.
+- Two winners (Stefano Mazzoli and Jackson Koivun) are not in the strokes gained tables, so they are left out.
+- The PGA Tour tables only include players with enough measured rounds, so players with few events are not in the sample.
+- Data was copied manually, so updating it means repeating that step.
 
 ## Next steps
-- Add strokes gained (especially approach) from pgatour.com.
-- Include more players beyond the top 50.
+- Build an interactive dashboard in Power BI.
+- Move the data collection code into reusable Python scripts.
