@@ -20,9 +20,10 @@ Raw files are in `data/raw/`, cleaned data in `data/processed/`.
 - `notebooks/01_data_collection.ipynb` and `02_analysis.ipynb`: first version of the project, using ESPN stats for the top 50 players by earnings.
 - `notebooks/03_pgatour_collection.ipynb`: collects and merges the strokes gained data and the winners list.
 - `notebooks/04_analysis.ipynb`: final analysis with the larger sample.
+- `dashboard/`: Power BI file (`.pbix`, opens only in Power BI Desktop) and screenshots.
 
 ## Tools
-Python, pandas, seaborn, matplotlib, Jupyter.
+Python, pandas, seaborn, matplotlib, Jupyter, Power BI Desktop.
 
 ## Key findings
 - Winners gained about **0.56 more strokes per round** than non-winners, summing the four areas.
@@ -50,3 +51,4 @@ Interactive dashboard built in Power BI Desktop. The file is in `dashboard/pga_2
 
 ## Next steps
 - Move the data collection code into reusable Python scripts.
+- Add more seasons to compare years.
