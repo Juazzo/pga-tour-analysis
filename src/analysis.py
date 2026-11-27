@@ -4,8 +4,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-PROCESSED_DIR = Path("data/processed")
-FIGURES_DIR = Path("reports/figures")
+BASE_DIR = Path(__file__).resolve().parent.parent
+PROCESSED_DIR = BASE_DIR / "data" / "processed"
+FIGURES_DIR = BASE_DIR / "reports" / "figures"
 
 SKILLS = ["sg_off_the_tee", "sg_approach", "sg_around_the_green", "sg_putting"]
 
