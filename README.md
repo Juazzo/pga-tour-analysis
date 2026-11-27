@@ -34,6 +34,12 @@ Python, pandas, seaborn, matplotlib, Jupyter.
 ![Where winners gain their strokes](reports/figures/winners_gap_strokes_gained.png)
 ![Winners profile](reports/figures/winners_profile_heatmap.png)
 
+## Dashboard
+Interactive dashboard built in Power BI Desktop. The file is in `dashboard/pga_2026_dashboard.pbix`.
+
+![Dashboard overview](dashboard/overview.png)
+![Winners table](dashboard/winners.png)
+
 ## Limitations
 - The differences are comparisons of averages between 32 winners and 141 non-winners. No statistical tests were run, so these are trends, not proof.
 - Winning more does not mean one skill causes the wins: players who are good overall tend to be good in several areas and also win more.
@@ -43,5 +49,4 @@ Python, pandas, seaborn, matplotlib, Jupyter.
 - Data was copied manually, so updating it means repeating that step.
 
 ## Next steps
-- Build an interactive dashboard in Power BI.
 - Move the data collection code into reusable Python scripts.
