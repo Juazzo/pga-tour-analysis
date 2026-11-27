@@ -19,8 +19,10 @@ Raw files are in `data/raw/`, cleaned data in `data/processed/`.
 ## Project structure
 - `notebooks/01_data_collection.ipynb` and `02_analysis.ipynb`: first version of the project, using ESPN stats for the top 50 players by earnings.
 - `notebooks/03_pgatour_collection.ipynb`: collects and merges the strokes gained data and the winners list.
-- `notebooks/04_analysis.ipynb`: final analysis with the larger sample.
+- `notebooks/04_analysis.ipynb`: final analysis with the larger sample, built on the functions in `src/analysis.py`.
 - `dashboard/`: Power BI file (`.pbix`, opens only in Power BI Desktop) and screenshots.
+- `src/data_prep.py`: reads the strokes gained tables and the winners list and builds the final dataset. Run it with `python src/data_prep.py`.
+- `src/analysis.py`: functions for the winners comparison and the charts. The notebook `04_analysis.ipynb` uses them.
 
 ## Tools
 Python, pandas, seaborn, matplotlib, Jupyter, Power BI Desktop.
@@ -50,5 +52,4 @@ Interactive dashboard built in Power BI Desktop. The file is in `dashboard/pga_2
 - Data was copied manually, so updating it means repeating that step.
 
 ## Next steps
-- Move the data collection code into reusable Python scripts.
-- Add more seasons to compare years.
+- Add more seasons to see if the same skills separate winners every year.
