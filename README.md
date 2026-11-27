@@ -37,8 +37,8 @@ Python, pandas, seaborn, matplotlib, Jupyter.
 ## Dashboard
 Interactive dashboard built in Power BI Desktop. The file is in `dashboard/pga_2026_dashboard.pbix`.
 
-![Dashboard overview](dashboard/overview.png)
-![Winners table](dashboard/winners.png)
+![Dashboard overview](dashboard/Overview.png)
+![Winners table](dashboard/Winners.png)
 
 ## Limitations
 - The differences are comparisons of averages between 32 winners and 141 non-winners. No statistical tests were run, so these are trends, not proof.
